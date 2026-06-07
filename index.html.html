@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SENFOOT SHOP — Maillots Coupe du Monde 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --blue:#1A6EFF;--blue-d:#0D4FCC;--blue-l:#5B9AFF;
+  --white:#F4F7FF;--dark:#06080F;--mid:#0B1020;--card:#0F1828;
+  --text:#6E82AC;--green:#25D366;--gold:#FFB800;--red:#FF3B3B;
+  --accent:#00E5FF;--senegal:#00853F;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--white);font-family:'Sora',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px;}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:64px;padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(6,8,15,0.95);backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(26,110,255,0.12);
+}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:1.7rem;font-weight:900;letter-spacing:.08em;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:.5rem;}
+.logo span{color:var(--blue);}
+.logo .flag{font-size:1.3rem;}
+.nav-r{display:flex;align-items:center;gap:.8rem;}
+.cart-btn{
+  background:var(--blue);color:white;border:none;
+  padding:.46rem 1.2rem;border-radius:50px;
+  font-family:'Sora',sans-serif;font-size:.75rem;font-weight:600;
+  cursor:pointer;display:flex;align-items:center;gap:.45rem;transition:all .2s;
+}
+.cart-btn:hover{background:var(--blue-d);transform:scale(1.04);}
+.ccnt{background:var(--accent);color:var(--dark);border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;}
+
+/* ══ HERO ══ */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:90px 5% 60px;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 80% at 65% 40%,rgba(26,110,255,.1) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 60% at 5% 80%,rgba(0,133,63,.07) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 50% at 90% 70%,rgba(255,184,0,.05) 0%,transparent 50%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(26,110,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(26,110,255,.05) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 90% 90% at 60% 50%,black 5%,transparent 70%);
+}
+.hero-c{position:relative;z-index:2;max-width:640px;}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(0,133,63,.12);border:1px solid rgba(0,133,63,.3);
+  border-radius:50px;padding:.3rem 1rem;margin-bottom:1.4rem;
+  font-size:.67rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:#4dca8a;animation:up .6s ease both;
+}
+.dot-live{width:7px;height:7px;background:#00D166;border-radius:50%;animation:blink 1.4s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.hero-h{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(3.2rem,8.5vw,8rem);font-weight:900;
+  line-height:.9;text-transform:uppercase;letter-spacing:-.01em;
+  animation:up .7s ease .1s both;
+}
+.hero-h .b{color:var(--blue);}
+.hero-h .g{color:var(--senegal);}
+.hero-h .o{-webkit-text-stroke:1.5px rgba(255,255,255,.2);color:transparent;}
+.hero-p{margin-top:1.4rem;font-size:.88rem;color:var(--text);line-height:1.8;max-width:420px;animation:up .7s ease .2s both;}
+.hero-btns{margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap;animation:up .7s ease .3s both;}
+.btn-p{background:var(--blue);color:white;border:none;padding:.8rem 1.8rem;border-radius:8px;font-family:'Sora',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(26,110,255,.4);}
+.btn-wa{background:var(--green);color:white;border:none;padding:.8rem 1.8rem;border-radius:8px;font-family:'Sora',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;}
+.btn-wa:hover{background:#1ebe5a;transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.35);}
+.hero-stats{margin-top:3rem;display:flex;gap:2.2rem;flex-wrap:wrap;animation:up .7s ease .4s both;}
+.sn{font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;font-weight:700;line-height:1;}
+.sn em{color:var(--blue);font-style:normal;}
+.sl{font-size:.65rem;color:var(--text);text-transform:uppercase;letter-spacing:.06em;margin-top:.12rem;}
+.hero-deco{position:absolute;right:3%;top:50%;transform:translateY(-50%);font-size:clamp(8rem,16vw,18rem);opacity:.05;pointer-events:none;line-height:1;animation:float 8s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(-50%) rotate(-5deg);}50%{transform:translateY(calc(-50% - 14px)) rotate(0deg);}}
+@keyframes up{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ══ TICKER ══ */
+.ticker{background:var(--blue);padding:.5rem 0;overflow:hidden;position:relative;}
+.ticker-track{display:flex;gap:2rem;animation:tick 20s linear infinite;width:max-content;}
+.ticker-item{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,.9);display:flex;align-items:center;gap:.6rem;}
+.ticker-item .sep{color:rgba(255,255,255,.4);}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ══ MARQUEE BRANDS ══ */
+.brands-bar{background:var(--mid);border-top:1px solid rgba(26,110,255,.08);border-bottom:1px solid rgba(26,110,255,.08);padding:1rem 0;overflow:hidden;position:relative;}
+.brands-bar::before,.brands-bar::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;}
+.brands-bar::before{left:0;background:linear-gradient(to right,var(--mid),transparent);}
+.brands-bar::after{right:0;background:linear-gradient(to left,var(--mid),transparent);}
+.mtrack{display:flex;gap:2rem;animation:mscroll 30s linear infinite;width:max-content;}
+.mtrack:hover{animation-play-state:paused;}
+.bi{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text);white-space:nowrap;display:flex;align-items:center;gap:.5rem;transition:color .2s;cursor:default;}
+.bi:hover{color:var(--white);}
+.bi .sep{color:rgba(26,110,255,.3);}
+@keyframes mscroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ══ SECTIONS ══ */
+section{padding:5rem 5%;}
+.eye{font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;}
+.eye::before{content:'';width:18px;height:2px;background:var(--blue);}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;margin-bottom:.4rem;}
+.sec-sub{font-size:.82rem;color:var(--text);margin-bottom:2rem;line-height:1.6;}
+
+/* ══ FILTER ══ */
+.filter-wrap{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:2rem;}
+.fb{background:transparent;border:1.5px solid rgba(255,255,255,.1);color:var(--text);padding:.38rem 1rem;border-radius:50px;font-family:'Sora',sans-serif;font-size:.68rem;font-weight:500;cursor:pointer;transition:all .2s;text-transform:uppercase;letter-spacing:.06em;}
+.fb:hover,.fb.on{background:var(--blue);border-color:var(--blue);color:white;}
+
+/* ══ PRODUCT GRID ══ */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem;}
+
+.pc{background:var(--card);border:1px solid rgba(26,110,255,.07);border-radius:14px;overflow:hidden;transition:all .3s;position:relative;cursor:pointer;}
+.pc:hover{border-color:rgba(26,110,255,.3);transform:translateY(-5px);box-shadow:0 18px 44px rgba(0,0,0,.6);}
+
+.pc-img{height:260px;position:relative;overflow:hidden;background:linear-gradient(160deg,#0d1525 0%,#08101e 100%);}
+.pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;display:block;}
+.pc:hover .pc-img img{transform:scale(1.07);}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;}
+.ph-icon{font-size:5rem;}
+.ph-txt{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text);}
+
+/* badge */
+.bdg{position:absolute;top:9px;left:9px;z-index:2;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.24rem .65rem;border-radius:50px;}
+.bdg.dom{background:#00853F;color:white;}
+.bdg.ext{background:#1A3A2A;color:#4dca8a;border:1px solid rgba(0,133,63,.4);}
+.bdg.hot{background:var(--red);color:white;}
+.bdg.new{background:var(--accent);color:var(--dark);}
+.bdg.sale{background:var(--gold);color:var(--dark);}
+.bdg.wc{background:linear-gradient(135deg,#FFB800,#FF6B00);color:white;}
+
+.wish{position:absolute;top:9px;right:9px;z-index:2;background:rgba(6,8,15,.8);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);color:var(--text);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;cursor:pointer;transition:all .2s;}
+.wish:hover,.wish.on{background:var(--red);color:white;border-color:var(--red);}
+
+/* sizes */
+.card-sizes{display:flex;gap:.28rem;padding:.55rem 1rem .2rem;flex-wrap:wrap;}
+.sz{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--text);font-size:.6rem;padding:.15rem .42rem;border-radius:4px;font-weight:500;cursor:pointer;transition:all .2s;}
+.sz:hover,.sz.on{background:var(--blue);border-color:var(--blue);color:white;}
+
+.pc-info{padding:.85rem 1rem 1rem;}
+.pc-nation{font-size:.6rem;color:var(--blue-l);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:.2rem;}
+.pc-name{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:.03em;line-height:1.2;margin-bottom:.35rem;}
+.pc-desc{font-size:.7rem;color:var(--text);line-height:1.5;margin-bottom:.75rem;}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;}
+.price{font-family:'Barlow Condensed',sans-serif;font-size:1.25rem;font-weight:700;}
+.price .cur{font-size:.7rem;font-weight:500;color:var(--text);margin-right:2px;}
+.price .old{font-size:.78rem;color:var(--text);text-decoration:line-through;margin-left:.4rem;font-weight:400;}
+.add-btn{background:var(--blue);color:white;border:none;width:36px;height:36px;border-radius:8px;font-size:1.15rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.add-btn:hover{background:var(--blue-d);transform:scale(1.1);}
+.add-btn.done{background:var(--green);}
+
+/* ══ CART PANEL ══ */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:700;opacity:0;pointer-events:none;transition:opacity .3s;}
+.overlay.on{opacity:1;pointer-events:all;}
+
+.cart-panel{
+  position:fixed;top:0;right:0;bottom:0;width:420px;max-width:96vw;
+  background:var(--mid);border-left:1px solid rgba(26,110,255,.15);
+  z-index:701;transform:translateX(110%);
+  transition:transform .38s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+}
+.cart-panel.on{transform:translateX(0);}
+
+.cp-head{padding:1.3rem 1.2rem;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between;}
+.cp-title{font-family:'Barlow Condensed',sans-serif;font-size:1.25rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;}
+.cp-title span{color:#FF69B4;}
+.xbtn{background:rgba(255,255,255,.06);border:none;color:white;width:32px;height:32px;border-radius:8px;font-size:1rem;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;}
+.xbtn:hover{background:rgba(255,255,255,.12);}
+
+.cp-items{flex:1;overflow-y:auto;padding:.85rem;display:flex;flex-direction:column;gap:.7rem;}
+.cp-items::-webkit-scrollbar{width:3px;}
+.cp-items::-webkit-scrollbar-thumb{background:rgba(26,110,255,.4);border-radius:2px;}
+
+.ci{background:var(--card);border:1px solid rgba(26,110,255,.08);border-radius:10px;padding:.8rem;display:flex;gap:.8rem;align-items:center;}
+.ci-img{width:52px;height:52px;border-radius:8px;overflow:hidden;flex-shrink:0;background:var(--mid);}
+.ci-img img{width:100%;height:100%;object-fit:cover;}
+.ci-info{flex:1;}
+.ci-nation{font-size:.58rem;color:var(--blue-l);text-transform:uppercase;letter-spacing:.08em;font-weight:600;}
+.ci-name{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;line-height:1.2;}
+.ci-meta{font-size:.65rem;color:var(--text);margin-top:.1rem;}
+.ci-price{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--blue-l);margin-top:.25rem;}
+.qty-c{display:flex;align-items:center;gap:.35rem;flex-shrink:0;}
+.qb{background:rgba(255,255,255,.06);border:none;color:white;width:23px;height:23px;border-radius:5px;cursor:pointer;font-size:.9rem;transition:background .2s;display:flex;align-items:center;justify-content:center;}
+.qb:hover{background:var(--blue);}
+.qn{font-size:.82rem;font-weight:600;min-width:16px;text-align:center;}
+.del-btn{background:rgba(255,59,59,.1);border:1px solid rgba(255,59,59,.2);color:var(--red);width:24px;height:24px;border-radius:5px;cursor:pointer;font-size:.72rem;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.del-btn:hover{background:var(--red);color:white;}
+
+.cart-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;color:var(--text);font-size:.82rem;min-height:200px;}
+.cart-empty .ei{font-size:3rem;opacity:.2;}
+
+.cp-foot{padding:1.2rem;border-top:1px solid rgba(255,255,255,.05);}
+
+/* DELIVERY FORM IN CART — like competitor */
+.delivery-form{margin-bottom:1rem;}
+.delivery-title{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem;}
+.delivery-title::before{content:'';width:14px;height:2px;background:var(--blue);}
+.d-field{margin-bottom:.6rem;}
+.d-input{
+  width:100%;background:var(--card);border:1px solid rgba(255,255,255,.09);
+  border-radius:8px;padding:.7rem .9rem;color:var(--white);
+  font-family:'Sora',sans-serif;font-size:.8rem;outline:none;
+  transition:border-color .2s;
+}
+.d-input:focus{border-color:var(--blue);}
+.d-input::placeholder{color:var(--text);}
+.d-select{width:100%;background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:8px;padding:.7rem .9rem;color:var(--white);font-family:'Sora',sans-serif;font-size:.8rem;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.d-select:focus{border-color:var(--blue);}
+.d-select option{background:var(--card);color:var(--white);}
+
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem;padding:.5rem 0;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);}
+.total-lbl{font-size:.72rem;color:var(--text);text-transform:uppercase;letter-spacing:.08em;}
+.total-amt{font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;font-weight:700;}
+
+/* WHATSAPP CONFIRM BUTTON — like competitor */
+.wa-confirm-btn{
+  width:100%;background:#2ECC40;color:white;border:none;
+  padding:1.05rem;border-radius:12px;
+  font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.6rem;
+  transition:all .2s;margin-bottom:.6rem;
+}
+.wa-confirm-btn:hover{background:#27ae60;transform:translateY(-2px);box-shadow:0 10px 26px rgba(46,204,64,.4);}
+.wa-confirm-btn .rocket{font-size:1.2rem;}
+
+.clear-btn{width:100%;background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.07);padding:.55rem;border-radius:8px;font-family:'Sora',sans-serif;font-size:.72rem;cursor:pointer;transition:all .2s;}
+.clear-btn:hover{border-color:var(--red);color:var(--red);}
+
+/* ══ WA FLOAT BUTTON ══ */
+.wa-float{
+  position:fixed;bottom:1.8rem;right:1.8rem;z-index:400;
+  width:58px;height:58px;border-radius:50%;
+  background:var(--green);color:white;border:none;
+  font-size:1.6rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,.5);
+  transition:all .2s;
+  text-decoration:none;
+}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,.7);}
+.wa-float::before{
+  content:'';position:absolute;
+  width:100%;height:100%;border-radius:50%;
+  background:var(--green);opacity:.3;
+  animation:wa-pulse 2s infinite;
+}
+@keyframes wa-pulse{0%{transform:scale(1);opacity:.4;}70%{transform:scale(1.5);opacity:0;}100%{opacity:0;}}
+
+/* ══ TOAST ══ */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--blue);color:white;padding:.65rem 1.4rem;border-radius:50px;font-size:.78rem;font-weight:600;z-index:900;transition:transform .3s;white-space:nowrap;pointer-events:none;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ══ FOOTER ══ */
+footer{background:var(--mid);border-top:1px solid rgba(26,110,255,.08);padding:3rem 5% 2rem;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.5rem;margin-bottom:2rem;}
+.foot-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;letter-spacing:.1em;margin-bottom:.7rem;}
+.foot-logo span{color:var(--blue);}
+.foot-desc{font-size:.76rem;color:var(--text);line-height:1.7;max-width:260px;}
+.foot-col h4{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8rem;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+.foot-col ul li a{color:var(--text);text-decoration:none;font-size:.75rem;transition:color .2s;}
+.foot-col ul li a:hover{color:var(--blue);}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.05);padding-top:1.2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.foot-copy{font-size:.68rem;color:var(--text);}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:600px){
+  .hero-h{font-size:clamp(2.8rem,12vw,4.5rem);}
+  .hero-stats{gap:1.5rem;}
+  .foot-grid{grid-template-columns:1fr;}
+}
+
+/* ══ GALLERY 3 PHOTOS ══ */
+.img-gallery { height: 100%; display: flex; flex-direction: column; }
+.gallery-main { flex: 1; position: relative; overflow: hidden; background: linear-gradient(160deg,#0d1525 0%,#08101e 100%); }
+.gallery-main .main-img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; display: block; }
+.pc:hover .gallery-main .main-img { transform: scale(1.07); }
+.gallery-thumbs {
+  display: flex; gap: 4px; padding: 5px 8px;
+  background: rgba(6,8,15,0.6); border-top: 1px solid rgba(26,110,255,0.1);
+  flex-shrink: 0;
+}
+.gallery-thumbs .thumb {
+  width: 36px; height: 36px; object-fit: cover;
+  border-radius: 5px; cursor: pointer;
+  border: 2px solid transparent; transition: all .2s;
+  opacity: 0.65;
+}
+.gallery-thumbs .thumb:hover { opacity: 1; }
+.gallery-thumbs .thumb.active {
+  border-color: var(--blue); opacity: 1;
+}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#" class="logo">
+    <span class="flag">🇸🇳</span>
+    SEN<span>FOOT</span> SHOP
+  </a>
+  <div class="nav-r">
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Panier <span class="ccnt" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item">🇸🇳 SÉNÉGAL 2026 <span class="sep">✦</span></div>
+    <div class="ticker-item">🏆 COUPE DU MONDE 2026 <span class="sep">✦</span></div>
+    <div class="ticker-item">🦁 LIONS DE LA TÉRANGA <span class="sep">✦</span></div>
+    <div class="ticker-item">🔥 MAILLOTS OFFICIELS PUMA <span class="sep">✦</span></div>
+    <div class="ticker-item">📦 LIVRAISON 48H AU SÉNÉGAL <span class="sep">✦</span></div>
+    <div class="ticker-item">💬 COMMANDE VIA WHATSAPP <span class="sep">✦</span></div>
+    <div class="ticker-item">🇸🇳 SÉNÉGAL 2026 <span class="sep">✦</span></div>
+    <div class="ticker-item">🏆 COUPE DU MONDE 2026 <span class="sep">✦</span></div>
+    <div class="ticker-item">🦁 LIONS DE LA TÉRANGA <span class="sep">✦</span></div>
+    <div class="ticker-item">🔥 MAILLOTS OFFICIELS PUMA <span class="sep">✦</span></div>
+    <div class="ticker-item">📦 LIVRAISON 48H AU SÉNÉGAL <span class="sep">✦</span></div>
+    <div class="ticker-item">💬 COMMANDE VIA WHATSAPP <span class="sep">✦</span></div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="brands-bar">
+  <div class="mtrack">
+    <div class="bi">🇸🇳 SÉNÉGAL PUMA <span class="sep">✦</span></div>
+    <div class="bi">🦁 LIONS DE LA TÉRANGA <span class="sep">✦</span></div>
+    <div class="bi">🏆 CdM 2026 <span class="sep">✦</span></div>
+    <div class="bi">🏠 DOMICILE BLANC <span class="sep">✦</span></div>
+    <div class="bi">✈️ EXTÉRIEUR VERT <span class="sep">✦</span></div>
+    <div class="bi">⭐⭐ 2 ÉTOILES FSF <span class="sep">✦</span></div>
+    <div class="bi">📦 LIVRAISON 48H <span class="sep">✦</span></div>
+    <div class="bi">💬 WHATSAPP <span class="sep">✦</span></div>
+    <div class="bi">🇸🇳 SÉNÉGAL PUMA <span class="sep">✦</span></div>
+    <div class="bi">🦁 LIONS DE LA TÉRANGA <span class="sep">✦</span></div>
+    <div class="bi">🏆 CdM 2026 <span class="sep">✦</span></div>
+    <div class="bi">🏠 DOMICILE BLANC <span class="sep">✦</span></div>
+    <div class="bi">✈️ EXTÉRIEUR VERT <span class="sep">✦</span></div>
+    <div class="bi">⭐⭐ 2 ÉTOILES FSF <span class="sep">✦</span></div>
+    <div class="bi">📦 LIVRAISON 48H <span class="sep">✦</span></div>
+    <div class="bi">💬 WHATSAPP <span class="sep">✦</span></div>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-c">
+    <div class="hero-pill">
+      <span class="dot-live"></span>
+      🏆 Coupe du Monde 2026 · USA · Canada · Mexique
+    </div>
+    <h1 class="hero-h">
+      <span class="g">LIONS</span><br>
+      <span class="b">DE LA</span><br>
+      <span class="o">TÉRANGA</span>
+    </h1>
+    <p class="hero-p">
+      Maillots officiels PUMA 🇸🇳 Sénégal 2026 + toutes les sélections mondiales. Livraison 24–48h partout au Sénégal. Commande directe via WhatsApp.
+    </p>
+    <div class="hero-btns">
+      <a href="#maillots" class="btn-p">⚽ Voir les maillots</a>
+      <a href="https://wa.me/221786036891" target="_blank" class="btn-wa">💬 Commander sur WhatsApp</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="sn"><em>2</em></div><div class="sl">Maillots</div></div>
+      <div><div class="sn"><em>48h</em></div><div class="sl">Livraison</div></div>
+      <div><div class="sn"><em>100</em>%</div><div class="sl">Authentique</div></div>
+      <div><div class="sn"><em>0</em></div><div class="sl">Frais cachés</div></div>
+    </div>
+  </div>
+  <div class="hero-deco">⚽</div>
+</section>
+
+<!-- ══ TICKER ══ -->
+
+
+<!-- ══ MARQUEE ══ -->
+
+    <div class="bi">🏠 MAILLOT DOMICILE BLANC <span class="sep">✦</span></div>
+    <div class="bi">✈️ MAILLOT EXTÉRIEUR VERT <span class="sep">✦</span></div>
+    <div class="bi">📦 LIVRAISON 48H SÉNÉGAL <span class="sep">✦</span></div>
+    <div class="bi">💬 COMMANDE WHATSAPP <span class="sep">✦</span></div>
+    <div class="bi">⭐⭐ 2 ÉTOILES FSF <span class="sep">✦</span></div>
+    <!-- duplicate -->
+    <div class="bi">🇸🇳 SÉNÉGAL PUMA <span class="sep">✦</span></div>
+    <div class="bi">🏆 COUPE DU MONDE 2026 <span class="sep">✦</span></div>
+    <div class="bi">🦁 LIONS DE LA TÉRANGA <span class="sep">✦</span></div>
+    <div class="bi">🏠 MAILLOT DOMICILE BLANC <span class="sep">✦</span></div>
+    <div class="bi">✈️ MAILLOT EXTÉRIEUR VERT <span class="sep">✦</span></div>
+    <div class="bi">📦 LIVRAISON 48H SÉNÉGAL <span class="sep">✦</span></div>
+    <div class="bi">💬 COMMANDE WHATSAPP <span class="sep">✦</span></div>
+    <div class="bi">⭐⭐ 2 ÉTOILES FSF <span class="sep">✦</span></div>
+  </div>
+    <!-- duplicate -->
+    <div class="bi">🇸🇳 SÉNÉGAL PUMA <span class="sep">✦</span></div>
+  </div>
+</div>
+
+<!-- ══ MAILLOTS ══ -->
+<section id="maillots">
+  <div class="eye">Collection Officielle</div>
+  <h2 class="sec-title">Maillots Coupe du Monde 2026 ⚽</h2>
+  <p class="sec-sub">🇸🇳 Lions de la Téranga · PUMA Officiel · Domicile & Extérieur · CdM 2026</p>
+
+  <!-- FILTERS -->
+  <div class="filter-wrap">
+    <button class="fb on" onclick="filterCat('all',this)">✦ Tout voir</button>
+    <button class="fb" onclick="filterCat('dom',this)">🏠 Domicile</button>
+    <button class="fb" onclick="filterCat('ext',this)">✈️ Extérieur</button>
+  </div>
+
+  <div class="pgrid" id="productsGrid">
+
+    <div class="pc" data-cat="senegal dom afrique">
+      <div class="pc-img" style="height:280px">
+        <div class="img-gallery">
+          <div class="gallery-main">
+            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783165/01/mod01/fnd/PNA/fmt/png/Senegal-Home-Men%27s-Soccer-Jersey" alt="Sénégal Domicile" class="main-img" onerror="this.style.display='none';var ph=this.parentNode.querySelector('.ph');if(ph)ph.style.display='flex'"/>
+            <div class="ph" style="display:none"><span class="ph-icon">🇸🇳</span><span class="ph-txt">SÉNÉGAL DOM</span></div>
+            <span class="bdg dom">🏠 DOMICILE</span>
+            <button class="wish" onclick="toggleWish(this)">🤍</button>
+          </div>
+          <div class="gallery-thumbs">
+            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783165/01/mod01/fnd/PNA/fmt/png/Senegal-Home-Men%27s-Soccer-Jersey" class="thumb active" onclick="switchImg(this,'https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783165/01/mod01/fnd/PNA/fmt/png/Senegal-Home-Men%27s-Soccer-Jersey')"/>
+            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783165/01/mod02/fnd/PNA/fmt/png/Senegal-Home-Men%27s-Soccer-Jersey" class="thumb" onclick="switchImg(this,'https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783165/01/mod02/fnd/PNA/fmt/png/Senegal-Home-Men%27s-Soccer-Jersey')"/>
+            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783165/01/fnd/PNA/fmt/png/Senegal-Home-Men%27s-Soccer-Jersey" class="thumb" onclick="switchImg(this,'https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783165/01/fnd/PNA/fmt/png/Senegal-Home-Men%27s-Soccer-Jersey')"/>
+          </div>
+        </div>
+      </div>
+      <div class="card-sizes">
+        <span class="sz">S</span><span class="sz on">M</span><span class="sz">L</span><span class="sz">XL</span><span class="sz">XXL</span>
+      </div>
+      <div class="pc-info">
+        <div class="pc-nation">🇸🇳 SÉNÉGAL · PUMA · CdM 2026</div>
+        <div class="pc-name">Maillot Domicile Blanc</div>
+        <div class="pc-desc">Base blanche · Motif Car Rapide · Vert col & manches · 2 étoiles ⭐⭐</div>
+        <div class="pc-foot">
+          <div class="price"><span class="cur">FCFA</span>15 000 <span class="old">20 000</span></div>
+          <button class="add-btn" id="btn-1" onclick="addToCart('Sénégal Domicile Blanc 2026','15000','🇸🇳','M','Sénégal · PUMA',this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="pc" data-cat="senegal ext afrique">
+      <div class="pc-img" style="height:280px">
+        <div class="img-gallery">
+          <div class="gallery-main">
+            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783171/02/mod01/fnd/PNA/fmt/png/Senegal-Away-Men%27s-Soccer-Jersey" alt="Sénégal Extérieur" class="main-img" onerror="this.style.display='none';var ph=this.parentNode.querySelector('.ph');if(ph)ph.style.display='flex'"/>
+            <div class="ph" style="display:none"><span class="ph-icon">🇸🇳</span><span class="ph-txt">SÉNÉGAL EXT</span></div>
+            <span class="bdg ext">✈️ EXTÉRIEUR</span>
+            <button class="wish" onclick="toggleWish(this)">🤍</button>
+          </div>
+          <div class="gallery-thumbs">
+            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783171/02/mod01/fnd/PNA/fmt/png/Senegal-Away-Men%27s-Soccer-Jersey" class="thumb active" onclick="switchImg(this,'https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783171/02/mod01/fnd/PNA/fmt/png/Senegal-Away-Men%27s-Soccer-Jersey')"/>
+            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783171/02/mod02/fnd/PNA/fmt/png/Senegal-Away-Men%27s-Soccer-Jersey" class="thumb" onclick="switchImg(this,'https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783171/02/mod02/fnd/PNA/fmt/png/Senegal-Away-Men%27s-Soccer-Jersey')"/>
+            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783171/02/fnd/PNA/fmt/png/Senegal-Away-Men%27s-Soccer-Jersey" class="thumb" onclick="switchImg(this,'https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/783171/02/fnd/PNA/fmt/png/Senegal-Away-Men%27s-Soccer-Jersey')"/>
+          </div>
+        </div>
+      </div>
+      <div class="card-sizes">
+        <span class="sz">S</span><span class="sz on">M</span><span class="sz">L</span><span class="sz">XL</span><span class="sz">XXL</span>
+      </div>
+      <div class="pc-info">
+        <div class="pc-nation">🇸🇳 SÉNÉGAL · PUMA · CdM 2026</div>
+        <div class="pc-name">Maillot Extérieur Vert Foncé</div>
+        <div class="pc-desc">Vert teal · Motifs textiles africains · Ton sur ton · Exclusif</div>
+        <div class="pc-foot">
+          <div class="price"><span class="cur">FCFA</span>15 000 <span class="old">20 000</span></div>
+          <button class="add-btn" onclick="addToCart('Sénégal Extérieur Vert 2026','15000','🇸🇳','M','Sénégal · PUMA',this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    
+
+  </div>
+
+</section>
+
+<!-- ══ CART PANEL ══ -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cp-head">
+    <div class="cp-title">VOTRE <span>PANIER</span></div>
+    <button class="xbtn" onclick="closeCart()">✕</button>
+  </div>
+
+  <div class="cp-items" id="cartItems">
+    <div class="cart-empty"><div class="ei">⚽</div><span>Votre panier est vide</span></div>
+  </div>
+
+  <div class="cp-foot" id="cartFoot" style="display:none">
+    <!-- DELIVERY FORM — exactement comme le concurrent -->
+    <div class="delivery-form">
+      <div class="delivery-title">Informations de livraison</div>
+      <div class="d-field">
+        <input type="text" class="d-input" id="dNom" placeholder="Nom Complet"/>
+      </div>
+      <div class="d-field">
+        <input type="text" class="d-input" id="dAdresse" placeholder="Adresse Exacte"/>
+      </div>
+      <div class="d-field">
+        <input type="tel" class="d-input" id="dTel" placeholder="Numéro de Téléphone"/>
+      </div>
+      <div class="d-field">
+        <select class="d-select" id="dVille">
+          <option value="">-- Ville --</option>
+          <option>Dakar</option><option>Thiès</option><option>Saint-Louis</option>
+          <option>Ziguinchor</option><option>Kaolack</option><option>Touba</option>
+          <option>Mbour</option><option>Rufisque</option><option>Diourbel</option>
+          <option>Tambacounda</option><option>Autre</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="total-row">
+      <div class="total-lbl">Total</div>
+      <div class="total-amt" id="cartTotal">0 FCFA</div>
+    </div>
+
+    <!-- BOUTON WHATSAPP — comme le concurrent -->
+    <button class="wa-confirm-btn" onclick="confirmerWhatsApp()">
+      <span class="rocket">🚀</span> CONFIRMER SUR WHATSAPP
+    </button>
+    <button class="clear-btn" onclick="clearCart()">Vider le panier</button>
+  </div>
+</div>
+
+<!-- ══ WHATSAPP FLOAT BUTTON ══ -->
+<a href="https://wa.me/221786036891" target="_blank" class="wa-float" title="Commander sur WhatsApp">
+  💬
+</a>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-logo">🇸🇳 SEN<span>FOOT</span> SHOP</div>
+      <p class="foot-desc">Maillots officiels Coupe du Monde 2026. Toutes les sélections. Livraison rapide partout au Sénégal.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Sélections</h4>
+      <ul>
+        <li><a href="#">🇸🇳 Sénégal Domicile</a></li>
+        <li><a href="#">🇸🇳 Sénégal Extérieur</a></li>
+        <li><a href="#">📦 Livraison 48h</a></li>
+        <li><a href="#">💬 Commander WhatsApp</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="https://wa.me/221786036891" target="_blank">💬 WhatsApp</a></li>
+        <li><a href="#">📍 Dakar, Sénégal</a></li>
+        <li><a href="#">📸 Instagram</a></li>
+        <li><a href="#">📦 Livraison 48h</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-copy">© 2026 SENFOOT SHOP — Dakar 🇸🇳 · Tous droits réservés</div>
+    <a href="https://wa.me/221786036891" target="_blank" style="background:var(--green);color:white;padding:.45rem 1.1rem;border-radius:50px;font-size:.73rem;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:.4rem;">
+      💬 +221 78 603 68 91
+    </a>
+  </div>
+</footer>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast">✓ Ajouté !</div>
+
+<script>
+// ═══════════════════════════════════════
+// CONFIG WhatsApp — Ton vrai numéro
+// ═══════════════════════════════════════
+const WA = "221786036891";
+
+// ═══════════════════════════════════════
+// PANIER
+// ═══════════════════════════════════════
+let cart = [];
+
+function addToCart(name, price, flag, size, nation, btn) {
+  // Récupère la taille sélectionnée depuis la carte
+  const card = btn.closest('.pc');
+  const selectedSz = card.querySelector('.sz.on');
+  const taille = selectedSz ? selectedSz.textContent : size;
+
+  const key = name + '-' + taille;
+  const existing = cart.find(i => i.key === key);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ key, name, price: parseInt(price), flag, size: taille, nation, qty: 1 });
+  }
+
+  // Animation bouton
+  btn.textContent = '✓';
+  btn.classList.add('done');
+  setTimeout(() => { btn.textContent = '+'; btn.classList.remove('done'); }, 1500);
+
+  updateCartUI();
+  showToast(`✓ ${flag} ${name.split(' ').slice(0,2).join(' ')} ajouté !`);
+  openCart();
+}
+
+function removeItem(key) {
+  cart = cart.filter(i => i.key !== key);
+  updateCartUI();
+}
+
+function changeQty(key, d) {
+  const item = cart.find(i => i.key === key);
+  if (item) {
+    item.qty += d;
+    if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+  }
+  updateCartUI();
+}
+
+function clearCart() {
+  cart = [];
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = total.toLocaleString('fr-FR') + ' FCFA';
+
+  const foot = document.getElementById('cartFoot');
+  const el = document.getElementById('cartItems');
+
+  if (cart.length === 0) {
+    el.innerHTML = '<div class="cart-empty"><div class="ei">⚽</div><span>Votre panier est vide</span></div>';
+    foot.style.display = 'none';
+  } else {
+    foot.style.display = 'block';
+    el.innerHTML = cart.map(item => `
+      <div class="ci">
+        <div class="ci-img">
+          <div style="width:100%;height:100%;background:#0B1020;display:flex;align-items:center;justify-content:center;font-size:1.6rem;">${item.flag}</div>
+        </div>
+        <div class="ci-info">
+          <div class="ci-nation">${item.nation}</div>
+          <div class="ci-name">${item.name}</div>
+          <div class="ci-meta">Taille : ${item.size}</div>
+          <div class="ci-price">${(item.price * item.qty).toLocaleString('fr-FR')} FCFA</div>
+        </div>
+        <div class="qty-c">
+          <button class="qb" onclick="changeQty('${item.key}',-1)">−</button>
+          <span class="qn">${item.qty}</span>
+          <button class="qb" onclick="changeQty('${item.key}',1)">+</button>
+          <button class="del-btn" onclick="removeItem('${item.key}')">🗑</button>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+// ═══════════════════════════════════════
+// WHATSAPP — Confirmation commande
+// ═══════════════════════════════════════
+function confirmerWhatsApp() {
+  if (cart.length === 0) { showToast('⚠️ Panier vide !'); return; }
+
+  const nom     = document.getElementById('dNom').value.trim();
+  const adresse = document.getElementById('dAdresse').value.trim();
+  const tel     = document.getElementById('dTel').value.trim();
+  const ville   = document.getElementById('dVille').value;
+
+  if (!nom || !adresse || !tel) {
+    showToast('⚠️ Remplis Nom + Adresse + Téléphone !');
+    return;
+  }
+
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const cmdNum = `CMD-${Date.now().toString().slice(-6)}-${Math.floor(Math.random()*900+100)}`;
+
+  const details = cart.map((item, i) =>
+    `${i+1}. ${item.flag} *${item.name}*\n` +
+    `   - Quantité: ${item.qty}\n` +
+    `   - Taille: ${item.size}\n` +
+    `   - S/Total: ${(item.price*item.qty).toLocaleString('fr-FR')} FCFA`
+  ).join('\n\n');
+
+  const msg =
+`🛒 *NOUVELLE COMMANDE* (N° ${cmdNum})
+
+👤 *Client:* ${nom}
+📱 *Téléphone:* ${tel}
+📍 *Ville:* ${ville || 'Non précisé'}
+🏠 *Adresse:* ${adresse}
+
+━━━━━━━━━━━━━━━━━
+⚽ *DÉTAILS DES MAILLOTS:*
+
+${details}
+
+━━━━━━━━━━━━━━━━━
+💰 *TOTAL: ${total.toLocaleString('fr-FR')} FCFA*
+━━━━━━━━━━━━━━━━━
+_Paiement à la réception_
+_SENFOOT SHOP 🇸🇳 · Livraison 24–48h_`;
+
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+
+  // Reset
+  cart = [];
+  updateCartUI();
+  closeCart();
+  document.getElementById('dNom').value = '';
+  document.getElementById('dAdresse').value = '';
+  document.getElementById('dTel').value = '';
+  document.getElementById('dVille').value = '';
+  showToast('🎉 Commande envoyée sur WhatsApp !');
+}
+
+// ═══════════════════════════════════════
+// CART OPEN / CLOSE
+// ═══════════════════════════════════════
+function openCart() {
+  document.getElementById('cartPanel').classList.add('on');
+  document.getElementById('overlay').classList.add('on');
+}
+function closeCart() {
+  document.getElementById('cartPanel').classList.remove('on');
+  document.getElementById('overlay').classList.remove('on');
+}
+
+// ═══════════════════════════════════════
+// FILTRES
+// ═══════════════════════════════════════
+function filterCat(cat, btn) {
+  document.querySelectorAll('.fb').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.pc').forEach(card => {
+    card.style.display = cat === 'all' || (card.dataset.cat||'').includes(cat) ? '' : 'none';
+  });
+}
+
+// ═══════════════════════════════════════
+// TAILLES
+// ═══════════════════════════════════════
+document.querySelectorAll('.card-sizes').forEach(wrap => {
+  wrap.querySelectorAll('.sz').forEach(sz => {
+    sz.onclick = () => {
+      wrap.querySelectorAll('.sz').forEach(s => s.classList.remove('on'));
+      sz.classList.add('on');
+    };
+  });
+});
+
+// ═══════════════════════════════════════
+// WISHLIST
+// ═══════════════════════════════════════
+function toggleWish(btn) {
+  btn.classList.toggle('on');
+  btn.textContent = btn.classList.contains('on') ? '❤️' : '🤍';
+}
+
+// ═══════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════
+let tTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(tTimer);
+  tTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ═══ GALLERY SWITCH ═══
+function switchImg(thumb, url) {
+  const gallery = thumb.closest('.img-gallery');
+  const mainImg = gallery.querySelector('.main-img');
+  if (mainImg) mainImg.src = url;
+  gallery.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+</script>
+</body>
+</html>
